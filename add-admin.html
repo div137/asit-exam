@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Admin Credentials</title>
+    <script type="module">
+        import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.11.0/firebase-app.js';
+        import { getDatabase, ref, set } from 'https://www.gstatic.com/firebasejs/10.11.0/firebase-database.js';
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyCxApqYlFhtKiI_U7rnXvtz-lAfxprZ6M4",
+            authDomain: "asit-exam-site.firebaseapp.com",
+            databaseURL: "https://asit-exam-site-default-rtdb.firebaseio.com",
+            projectId: "asit-exam-site",
+            storageBucket: "asit-exam-site.firebasestorage.app",
+            messagingSenderId: "986244711873",
+            appId: "1:986244711873:web:498c6d389c59ebe0ecdb40"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const database = getDatabase(app);
+
+        async function addAdminCredentials() {
+            try {
+                await set(ref(database, 'admin/credentials'), {
+                    username: 'asit_admin',
+                    passwordHash: 'Admin@1234'
+                });
+                document.getElementById('result').innerText = 'Admin credentials added successfully!';
+                console.log('Admin credentials added successfully!');
+            } catch (error) {
+                document.getElementById('result').innerText = 'Error: ' + error.message;
+                console.error('Error adding admin credentials:', error);
+            }
+        }
+
+        window.addAdminCredentials = addAdminCredentials;
+    </script>
+</head>
+<body>
+    <h1>Add Admin Credentials to Firebase</h1>
+    <button onclick="addAdminCredentials()">Add Admin Credentials</button>
+    <div id="result"></div>
+</body>
+</html>

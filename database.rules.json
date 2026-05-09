@@ -1,0 +1,20 @@
+{
+  "rules": {
+    "students": {
+      ".read": "auth != null",
+      ".write": "auth != null"
+    },
+    "questions": {
+      ".read": "auth != null",
+      ".write": "auth.uid === 'ADMIN_UID'"
+    },
+    "results": {
+      ".read": "auth.uid === 'ADMIN_UID'",
+      ".write": "auth != null"
+    },
+    "practiceQuestions": {
+      ".read": true,
+      ".write": "auth.uid === 'ADMIN_UID'"
+    }
+  }
+}
